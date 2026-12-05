@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NEXUS Hub · w8eyzzz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-bg: #0a0a0c;
+        --x-panel: #131316;
+        --x-panel-2: #1a1a1e;
+        --x-line: #2a2a30;
+        --x-crimson: #c8102e;
+        --x-crimson-text: #ff5468;
+        --x-ok: #3ddc84;
+        --x-warn: #ffb347;
+        --x-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      body { background: var(--x-bg); color: var(--text-primary); }
+      ::selection { background: var(--x-crimson); color: #fff; }
+      :focus-visible { outline-color: var(--x-crimson-text); }
+      .page { gap: 28px; }
+
+      /* header */
+      .x-banner {
+        position: relative; overflow: hidden; isolation: isolate;
+        border-radius: var(--r-l); border: 1px solid var(--x-line);
+        padding: clamp(28px, 6vw, 64px) clamp(18px, 4vw, 48px) clamp(20px, 4vw, 32px);
+        display: grid; gap: 18px; background: var(--x-panel);
+      }
+      .x-banner__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+      .x-banner::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background:
+          linear-gradient(180deg, rgb(10 10 12 / 0.55) 0%, rgb(10 10 12 / 0.82) 55%, rgb(10 10 12 / 0.96) 100%),
+          linear-gradient(90deg, rgb(10 10 12 / 0.7), rgb(10 10 12 / 0.15));
+      }
+      .x-eyebrow { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); color: var(--x-crimson-text); letter-spacing: 0.08em; text-transform: uppercase; }
+      .x-banner h1 { font: var(--type-display); letter-spacing: -0.02em; }
+      .x-banner h1 span { color: var(--x-crimson-text); }
+      .x-banner__sub { font: var(--type-lede); color: var(--text-secondary); max-width: 46ch; }
+      .x-search {
+        display: flex; align-items: center; gap: 10px;
+        max-width: 560px; min-height: var(--tap); padding: 0 14px;
+        background: rgb(10 10 12 / 0.75); border: 1px solid var(--x-line); border-radius: var(--r-s);
+        font-family: var(--x-mono); color: var(--text-secondary);
+      }
+      .x-search:focus-within { border-color: var(--x-crimson); }
+      .x-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text-primary); font: var(--weight-regular) var(--size-body)/1.3 var(--x-mono); padding: 10px 0; }
+      .x-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-filter {
+        min-height: 36px; padding: 6px 14px; border-radius: var(--r-pill);
+        background: rgb(10 10 12 / 0.6); border: 1px solid var(--x-line); color: var(--text-secondary);
+        font: var(--type-tag); cursor: pointer; transition: border-color var(--dur-quick) ease, color var(--dur-quick) ease;
+      }
+      .x-filter:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+      .x-filter[aria-pressed="true"] { background: var(--x-crimson); border-color: var(--x-crimson); color: #fff; }
+      .x-jump { display: inline-flex; align-items: center; text-decoration: none; margin-left: auto; border-color: rgb(200 16 46 / 0.6); color: var(--x-crimson-text); }
+      #quick, #tools { scroll-margin-top: 16px; }
+      @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+      /* sections */
+      .x-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+      .x-head h2 { font: var(--type-title); }
+      .x-head p { font: var(--weight-regular) var(--size-meta)/1.3 var(--x-mono); color: var(--text-secondary); }
+      .x-group { display: grid; gap: 12px; }
+      .x-group + .x-group { margin-top: 24px; }
+      .x-group[hidden] { display: none; }
+      .x-group h3.x-group__title { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; }
+      .x-group h3.x-group__title::after { content: ""; flex: 1; height: 1px; background: var(--x-line); }
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+      /* tool card */
+      .x-card {
+        display: flex; flex-direction: column; gap: 10px;
+        padding: 18px; border-radius: var(--r-m);
+        background: var(--x-panel); border: 1px solid var(--x-line);
+        transition: border-color var(--dur-quick) ease, transform var(--dur-quick) var(--ease-out);
+      }
+      .x-card:hover { border-color: var(--x-crimson); transform: translateY(-2px); }
+      .x-card[hidden] { display: none; }
+      .x-card__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .x-type { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); color: var(--x-crimson-text); border: 1px solid rgb(200 16 46 / 0.5); border-radius: 6px; padding: 2px 8px; }
+      .x-new { font: var(--type-tag); background: var(--x-crimson); color: #fff; border-radius: var(--r-pill); padding: 2px 9px; margin-left: auto; }
+      .x-card h3 { font: var(--type-heading); }
+      .x-card > p { color: var(--text-secondary); font: var(--type-small); flex: 1; }
+      .x-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-tags li { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); color: var(--text-secondary); background: var(--x-panel-2); border-radius: 6px; padding: 2px 7px; }
+      .x-tags li::before { content: "#"; color: var(--x-crimson-text); }
+      .x-card .links { margin-top: 4px; }
+      .x-card .btn { background: var(--x-panel-2); border-color: var(--x-line); }
+      .x-card .btn:hover { border-color: var(--x-crimson); }
+      .x-card .btn.x-primary { background: var(--x-crimson); border-color: var(--x-crimson); color: #fff; }
+      .x-card .btn.x-primary::after { color: #fff; }
+      .x-empty { padding: 28px; text-align: center; border: 1px dashed var(--x-line); border-radius: var(--r-m); color: var(--text-secondary); font-family: var(--x-mono); }
+
+      /* quick tools */
+      .x-console { border: 1px solid var(--x-line); border-radius: var(--r-m); background: var(--x-panel); overflow: hidden; }
+      .x-tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--x-line); background: var(--x-bg); }
+      .x-tabs::-webkit-scrollbar { display: none; }
+      .x-tab {
+        flex: none; min-height: var(--tap); padding: 0 16px; background: none; border: 0; border-bottom: 2px solid transparent;
+        color: var(--text-secondary); font: var(--weight-regular) var(--size-small)/1.3 var(--x-mono); cursor: pointer; white-space: nowrap;
+      }
+      .x-tab:hover { color: var(--text-primary); }
+      .x-tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--x-crimson); background: var(--x-panel); }
+      .x-panel { padding: clamp(16px, 3vw, 24px); display: grid; gap: 14px; }
+      .x-panel[hidden] { display: none; }
+      .x-panel h3 { font: var(--type-heading); }
+      .x-panel > p { color: var(--text-secondary); font: var(--type-small); max-width: 70ch; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+      .x-input, .x-select, .x-textarea {
+        min-height: var(--tap); padding: 10px 12px; border-radius: var(--r-s);
+        background: var(--x-bg); border: 1px solid var(--x-line); color: var(--text-primary);
+        font: var(--weight-regular) var(--size-body)/1.3 var(--x-mono); outline: 0;
+      }
+      .x-input { flex: 1 1 220px; min-width: 0; }
+      .x-textarea { width: 100%; min-height: 110px; resize: vertical; }
+      .x-input:focus, .x-select:focus, .x-textarea:focus { border-color: var(--x-crimson); }
+      .x-select { cursor: pointer; }
+      .x-run, .x-ghost {
+        min-height: var(--tap); padding: 0 18px; border-radius: var(--r-s); cursor: pointer;
+        font: var(--weight-medium) var(--size-small)/1.3 var(--x-mono);
+      }
+      .x-run { background: var(--x-crimson); border: 1px solid var(--x-crimson); color: #fff; }
+      .x-run:hover { filter: brightness(1.12); }
+      .x-run:disabled { opacity: 0.6; cursor: progress; }
+      .x-ghost { background: var(--x-panel-2); border: 1px solid var(--x-line); color: var(--text-primary); }
+      .x-ghost:hover { border-color: var(--x-crimson); }
+      .x-ghost[aria-pressed="true"] { border-color: var(--x-crimson); color: var(--x-crimson-text); }
+      .x-check { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font: var(--type-small); min-height: var(--tap); cursor: pointer; }
+      .x-check input { accent-color: var(--x-crimson); width: 18px; height: 18px; }
+      .x-term { border: 1px solid var(--x-line); border-radius: var(--r-s); background: #050506; overflow: hidden; }
+      .x-term__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 12px; border-bottom: 1px solid var(--x-line); font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); color: var(--text-secondary); }
+      .x-term__bar span::before { content: "\25CF"; margin-right: 8px; color: var(--x-crimson); }
+      .x-copy { min-height: 36px; padding: 0 12px; background: none; border: 1px solid var(--x-line); border-radius: 8px; color: var(--text-primary); font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); cursor: pointer; }
+      .x-copy:hover { border-color: var(--x-crimson); }
+      .x-out {
+        margin: 0; padding: 14px; min-height: 120px; max-height: 420px; overflow: auto;
+        font: var(--weight-regular) var(--size-meta)/1.55 var(--x-mono); color: #d7d7dc; white-space: pre-wrap; word-break: break-word;
+      }
+      .x-out[data-state="ok"] { color: var(--x-ok); }
+      .x-out[data-state="warn"] { color: var(--x-warn); }
+      .x-out[data-state="bad"] { color: var(--x-crimson-text); }
+      .x-out[data-state="run"] { color: var(--text-secondary); }
+      .x-note { font: var(--weight-regular) var(--size-caption)/1.4 var(--x-mono); color: var(--text-secondary); border-left: 2px solid var(--x-crimson); padding-left: 10px; }
+      .x-meter { height: 6px; border-radius: 3px; background: var(--x-panel-2); overflow: hidden; }
+      .x-meter i { display: block; height: 100%; width: 0; background: var(--x-crimson); transition: width var(--dur-quick) ease, background var(--dur-quick) ease; }
+
+      .foot { border-top-color: var(--x-line); }
+      .foot nav a { background: var(--x-panel); border: 1px solid var(--x-line); }
+      .foot nav a:hover { border-color: var(--x-crimson); }
+      .x-disclaimer { flex-basis: 100%; font: var(--weight-regular) var(--size-caption)/1.4 var(--x-mono); color: var(--text-secondary); }
+      .x-disclaimer b { color: var(--x-crimson-text); font-weight: var(--weight-regular); }
+
+      @media (max-width: 599px) {
+        .x-run, .x-ghost { flex: 1 1 auto; }
+        .x-select { flex: 1 1 auto; }
+        .x-copy, .x-filter { min-height: var(--tap); }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-card, .x-card:hover { transition: none; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-banner">
+        <img class="x-banner__img" src="red-lily-banner.jpg" alt="" />
+        <p class="x-eyebrow">// command center · w8eyzzz</p>
+        <h1>NEXUS <span>Hub</span></h1>
+        <p class="x-banner__sub">Every tool by w8eyzzz, in one place.</p>
+        <label class="x-search">
+          <span aria-hidden="true">&gt;_</span>
+          <input id="q" type="search" placeholder="filter tools by name or tag…" autocomplete="off" spellcheck="false" aria-label="Filter tools by name or tag" />
+        </label>
+        <div class="x-filters" role="group" aria-label="Category">
+          <button class="x-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="x-filter" type="button" data-filter="security" aria-pressed="false">Security</button>
+          <button class="x-filter" type="button" data-filter="osint" aria-pressed="false">OSINT</button>
+          <button class="x-filter" type="button" data-filter="extensions" aria-pressed="false">Extensions</button>
+          <button class="x-filter" type="button" data-filter="games" aria-pressed="false">Games</button>
+          <button class="x-filter" type="button" data-filter="sites" aria-pressed="false">Sites</button>
+          <a class="x-filter x-jump" href="#quick">Quick Tools &darr;</a>
+        </div>
+      </header>
+
+      <main class="main">
+        <section id="tools" aria-labelledby="tools-h">
+          <div class="x-head">
+            <h2 id="tools-h">Tools</h2>
+            <p id="count">17 tools</p>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Security / CLI</h3>
+            <div class="x-grid">
+              <article class="x-card" data-cats="security osint">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span></div>
+                <h3>NEXUS KIT</h3>
+                <p>All-in-one OSINT and cybersecurity toolkit: one Python file, 13 tools.</p>
+                <ul class="x-tags"><li>osint</li><li>security</li><li>python</li><li>cli</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/nexus-kit" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="security">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span></div>
+                <h3>Dep Sentinel</h3>
+                <p>Scans project dependencies for known CVEs via OSV.dev. CI-ready.</p>
+                <ul class="x-tags"><li>cve</li><li>dependencies</li><li>osv</li><li>ci</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/dep-sentinel" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="security">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span></div>
+                <h3>Leak Guard</h3>
+                <p>Catches leaked API keys and secrets before you commit: 38 rules, pre-commit hook, SARIF output.</p>
+                <ul class="x-tags"><li>secrets</li><li>pre-commit</li><li>sarif</li><li>git</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/leak-guard" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="security">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span></div>
+                <h3>Pass Audit</h3>
+                <p>Checks passwords against breach data with k-anonymity, audits password-manager exports, generates passphrases.</p>
+                <ul class="x-tags"><li>passwords</li><li>hibp</li><li>breach</li><li>passphrase</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/pass-audit" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="security">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span><span class="x-new">New</span></div>
+                <h3>Cert Watch</h3>
+                <p>Monitors TLS certificate expiry and config for your domains. CI-friendly, with webhook alerts.</p>
+                <ul class="x-tags"><li>tls</li><li>certificates</li><li>monitoring</li><li>devops</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/cert-watch" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="security osint">
+                <div class="x-card__top"><span class="x-type">CLI · Python</span><span class="x-new">New</span></div>
+                <h3>IOC Extract</h3>
+                <p>Pulls IPs, domains, hashes, CVEs and ATT&amp;CK IDs out of threat reports. Refangs, dedupes, exports JSON/CSV/STIX.</p>
+                <ul class="x-tags"><li>threat-intel</li><li>ioc</li><li>blue-team</li><li>stix</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/ioc-extract" target="_blank" rel="noopener">Code</a></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Extensions · Chrome / Brave</h3>
+            <div class="x-grid">
+              <article class="x-card" data-cats="extensions osint security">
+                <div class="x-card__top"><span class="x-type">Extension</span></div>
+                <h3>NEXUS KIT Extension</h3>
+                <p>13 OSINT and security tools in a popup, with right-click actions.</p>
+                <ul class="x-tags"><li>osint</li><li>security</li><li>chrome</li><li>brave</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/nexus-kit-extension" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions security">
+                <div class="x-card__top"><span class="x-type">Extension</span></div>
+                <h3>Phish Lens</h3>
+                <p>Flags lookalike, punycode and sketchy links as you browse.</p>
+                <ul class="x-tags"><li>phishing</li><li>punycode</li><li>links</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/phish-lens" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions security">
+                <div class="x-card__top"><span class="x-type">Extension</span></div>
+                <h3>Privacy X-Ray</h3>
+                <p>Shows trackers, cookies and fingerprinting on any page, with a privacy grade.</p>
+                <ul class="x-tags"><li>privacy</li><li>trackers</li><li>cookies</li><li>fingerprinting</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/privacy-xray" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions">
+                <div class="x-card__top"><span class="x-type">Extension</span></div>
+                <h3>Focus Forge</h3>
+                <p>Pomodoro timer plus distraction blocker for study and coding.</p>
+                <ul class="x-tags"><li>pomodoro</li><li>focus</li><li>productivity</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/focus-forge" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions security">
+                <div class="x-card__top"><span class="x-type">Extension</span><span class="x-new">New</span></div>
+                <h3>Header Hawk</h3>
+                <p>Grades any site's HTTP security headers A+ to F, with fixes to copy.</p>
+                <ul class="x-tags"><li>headers</li><li>csp</li><li>hsts</li><li>web-security</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/header-hawk" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions osint security">
+                <div class="x-card__top"><span class="x-type">Extension</span><span class="x-new">New</span></div>
+                <h3>Site Recon Lens</h3>
+                <p>One-click domain intel: RDAP, DNS, SPF/DMARC, cert transparency, Wayback.</p>
+                <ul class="x-tags"><li>osint</li><li>recon</li><li>dns</li><li>domains</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/site-recon-lens" target="_blank" rel="noopener">Code</a></div>
+              </article>
+              <article class="x-card" data-cats="extensions games">
+                <div class="x-card__top"><span class="x-type">Extension</span><span class="x-new">New</span></div>
+                <h3>Case Drop</h3>
+                <p>Just-for-fun CS2-style case opening simulator. No real money or items.</p>
+                <ul class="x-tags"><li>cs2</li><li>game</li><li>simulator</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://github.com/nexus-ygk/case-drop" target="_blank" rel="noopener">Code</a></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Games</h3>
+            <div class="x-grid">
+              <article class="x-card" data-cats="games">
+                <div class="x-card__top"><span class="x-type">Browser FPS</span></div>
+                <h3>Higanbana Strike</h3>
+                <p>Counter-Strike: Source style 3D browser FPS.</p>
+                <ul class="x-tags"><li>fps</li><li>3d</li><li>browser</li><li>cs</li></ul>
+                <div class="links">
+                  <a class="btn x-primary" href="https://nexus-ygk.github.io/higanbana-strike/" target="_blank" rel="noopener">Play</a>
+                  <a class="btn" href="https://github.com/nexus-ygk/higanbana-strike" target="_blank" rel="noopener">Code</a>
+                </div>
+              </article>
+              <article class="x-card" data-cats="games">
+                <div class="x-card__top"><span class="x-type">HTML5 Canvas</span></div>
+                <h3>Neon Breach</h3>
+                <p>HTML5 canvas browser game.</p>
+                <ul class="x-tags"><li>canvas</li><li>html5</li><li>browser</li></ul>
+                <div class="links">
+                  <a class="btn x-primary" href="https://nexus-ygk.github.io/w8eyzzz-browser-game/" target="_blank" rel="noopener">Play</a>
+                  <a class="btn" href="https://github.com/nexus-ygk/w8eyzzz-browser-game" target="_blank" rel="noopener">Code</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="x-group" data-group>
+            <h3 class="x-group__title">Sites</h3>
+            <div class="x-grid">
+              <article class="x-card" data-cats="sites">
+                <div class="x-card__top"><span class="x-type">Website</span></div>
+                <h3>Portfolio</h3>
+                <p>w8eyzzz's portfolio of projects.</p>
+                <ul class="x-tags"><li>portfolio</li><li>about</li></ul>
+                <div class="links"><a class="btn x-primary" href="https://nexus-ygk.github.io/w8eyzzz-portfolio/" target="_blank" rel="noopener">Visit</a></div>
+              </article>
+              <article class="x-card" data-cats="sites games">
+                <div class="x-card__top"><span class="x-type">Clan · CS2</span></div>
+                <h3>Higabana [HGB] clan</h3>
+                <p>The clan's site, Steam group and Leetify club.</p>
+                <ul class="x-tags"><li>cs2</li><li>clan</li><li>steam</li><li>leetify</li></ul>
+                <div class="links">
+                  <a class="btn x-primary" href="https://nexus-ygk.github.io/higanbana-cs2/" target="_blank" rel="noopener">Site</a>
+                  <a class="btn" href="https://steamcommunity.com/groups/higabana" target="_blank" rel="noopener">Steam group</a>
+                  <a class="btn" href="https://leetify.com/app/club/aec86916-7f9e-4110-81c0-09127ed379d8/dashboard" target="_blank" rel="noopener">Leetify club</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p class="x-empty" id="empty" hidden>No tools match. Try another name or tag.</p>
+        </section>
+
+        <section id="quick" class="x-quick" aria-labelledby="quick-h">
+          <div class="x-head">
+            <h2 id="quick-h">Quick Tools</h2>
+            <p>runs in your browser</p>
+          </div>
+          <div class="x-console">
+            <div class="x-tabs" role="tablist" aria-label="Quick tools">
+              <button class="x-tab" type="button" role="tab" id="tab-dns" aria-controls="p-dns" aria-selected="true">DNS Lookup</button>
+              <button class="x-tab" type="button" role="tab" id="tab-ip" aria-controls="p-ip" aria-selected="false" tabindex="-1">IP Lookup</button>
+              <button class="x-tab" type="button" role="tab" id="tab-link" aria-controls="p-link" aria-selected="false" tabindex="-1">Link Check</button>
+              <button class="x-tab" type="button" role="tab" id="tab-pw" aria-controls="p-pw" aria-selected="false" tabindex="-1">Password Check</button>
+              <button class="x-tab" type="button" role="tab" id="tab-hash" aria-controls="p-hash" aria-selected="false" tabindex="-1">Hash Generator</button>
+              <button class="x-tab" type="button" role="tab" id="tab-enc" aria-controls="p-enc" aria-selected="false" tabindex="-1">Encoder/Decoder</button>
+              <button class="x-tab" type="button" role="tab" id="tab-cve" aria-controls="p-cve" aria-selected="false" tabindex="-1">CVE Lookup</button>
+            </div>
+
+            <div class="x-panel" id="p-dns" role="tabpanel" aria-labelledby="tab-dns">
+              <h3>DNS Lookup</h3>
+              <p>Resolves records through Cloudflare's DNS-over-HTTPS resolver.</p>
+              <form class="x-row" id="f-dns" novalidate>
+                <input class="x-input" id="dns-name" type="text" placeholder="example.com" aria-label="Domain name" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <select class="x-select" id="dns-type" aria-label="Record type">
+                  <option>A</option><option>AAAA</option><option>MX</option><option>NS</option><option>TXT</option><option>CNAME</option>
+                </select>
+                <button class="x-run" type="submit">Resolve</button>
+              </form>
+              <div class="x-term">
+                <div class="x-term__bar"><span>dns</span><button class="x-copy" type="button" data-copy="o-dns">Copy</button></div>
+                <pre class="x-out" id="o-dns" aria-live="polite">Enter a domain and pick a record type.</pre>
+              </div>
+            </div>
+
+            <div class="x-panel" id="p-ip" role="tabpanel" aria-labelledby="tab-ip" hidden>
+              <h3>IP Lookup</h3>
+              <p>Location and network owner for an IP address, via ipwho.is. Leave it blank to look up your own.</p>
+              <form class="x-row" id="f-ip" novalidate>
+                <input class="x-input" id="ip-addr" type="text" placeholder="8.8.8.8 (blank = your IP)" aria-label="IP address" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <button class="x-run" type="submit">Look up</button>
+              </form>
+              <div class="x-term">
+                <div class="x-term__bar"><span>ip</span><button class="x-copy" type="button" data-copy="o-ip">Copy</button></div>
+                <pre class="x-out" id="o-ip" aria-live="polite">Enter an IP address, or leave it blank for yours.</pre>
+              </div>
+            </div>
+
+            <div class="x-panel" id="p-link" role="tabpanel" aria-labelledby="tab-link" hidden>
+              <h3>Link Check</h3>
+              <p>Spots punycode, raw IP hosts, hidden '@' tricks, URL shorteners and brand lookalikes. Nothing leaves this page.</p>
+              <form class="x-row" id="f-link" novalidate>
+                <input class="x-input" id="link-url" type="text" placeholder="https://paypa1-login.com/verify" aria-label="Link to check" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <button class="x-run" type="submit">Check</button>
+              </form>
+              <div class="x-term">
+                <div class="x-term__bar"><span>link</span><button class="x-copy" type="button" data-copy="o-link">Copy</button></div>
+                <pre class="x-out" id="o-link" aria-live="polite">Paste a link to check it.</pre>
+              </div>
+            </div>
+
+            <div class="x-panel" id="p-pw" role="tabpanel" aria-labelledby="tab-pw" hidden>
+              <h3>Password Check</h3>
+              <p>Strength updates as you type. The breach check uses k-anonymity against Have I Been Pwned.</p>
+              <form class="x-row" id="f-pw" novalidate>
+                <input class="x-input" id="pw-in" type="password" placeholder="password" aria-label="Password" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <button class="x-ghost" id="pw-show" type="button" aria-pressed="false">Show</button>
+                <button class="x-run" type="submit">Check breaches</button>
+              </form>
+              <div class="x-meter" aria-hidden="true"><i id="pw-bar"></i></div>
+              <div class="x-term">
+                <div class="x-term__bar"><span>password</span><button class="x-copy" type="button" data-copy="o-pw">Copy</button></div>
+                <pre class="x-out" id="o-pw" aria-live="polite">Type a password to rate it.</pre>
+              </div>
+              <p class="x-note">Only the first 5 hash characters leave this page. The password itself is never sent.</p>
+            </div>
+
+            <div class="x-panel" id="p-hash" role="tabpanel" aria-labelledby="tab-hash" hidden>
+              <h3>Hash Generator</h3>
+              <p>MD5, SHA-1, SHA-256 and SHA-512 of UTF-8 text, computed locally.</p>
+              <textarea class="x-textarea" id="hash-in" placeholder="text to hash" aria-label="Text to hash" spellcheck="false"></textarea>
+              <div class="x-row"><button class="x-run" id="hash-go" type="button">Hash</button></div>
+              <div class="x-term">
+                <div class="x-term__bar"><span>hash</span><button class="x-copy" type="button" data-copy="o-hash">Copy</button></div>
+                <pre class="x-out" id="o-hash" aria-live="polite">Enter text and press Hash.</pre>
+              </div>
+            </div>
+
+            <div class="x-panel" id="p-enc" role="tabpanel" aria-labelledby="tab-enc" hidden>
+              <h3>Encoder/Decoder</h3>
+              <p>Base64 (UTF-8 safe), Hex, URL encoding and ROT13, both ways.</p>
+              <textarea class="x-textarea" id="enc-in" placeholder="text to encode or decode" aria-label="Text to encode or decode" spellcheck="false"></textarea>
+              <div class="x-row">
+                <select class="x-select" id="enc-mode" aria-label="Scheme">
+                  <option value="b64">Base64</option><option value="hex">Hex</option><option value="url">URL</option><option value="rot13">ROT13</option>
+                </select>
+                <button class="x-run" id="enc-go" type="button">Encode</button>
+                <button class="x-run" id="dec-go" type="button">Decode</button>
+                <button class="x-ghost" id="enc-swap" type="button">Use output as input</button>
+              </div>
+              <div class="x-term">
+                <div class="x-term__bar"><span>codec</span><button class="x-copy" type="button" data-copy="o-enc">Copy</button></div>
+                <pre class="x-out" id="o-enc" aria-live="polite">Enter text, pick a scheme, then Encode or Decode.</pre>
+              </div>
+            </div>
+
+            <div class="x-panel" id="p-cve" role="tabpanel" aria-labelledby="tab-cve" hidden>
+              <h3>CVE Lookup</h3>
+              <p>Known vulnerabilities for a package version, from OSV.dev. Maven names are group:artifact.</p>
+              <form class="x-row" id="f-cve" novalidate>
+                <input class="x-input" id="cve-pkg" type="text" placeholder="package (e.g. jinja2)" aria-label="Package name" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <input class="x-input" id="cve-ver" type="text" placeholder="version (e.g. 2.4.1)" aria-label="Version" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <select class="x-select" id="cve-eco" aria-label="Ecosystem">
+                  <option>PyPI</option><option>npm</option><option>Go</option><option>crates.io</option><option>Maven</option><option>RubyGems</option>
+                </select>
+                <button class="x-run" type="submit">Query</button>
+              </form>
+              <div class="x-term">
+                <div class="x-term__bar"><span>osv</span><button class="x-copy" type="button" data-copy="o-cve">Copy</button></div>
+                <pre class="x-out" id="o-cve" aria-live="polite">Enter a package, version and ecosystem.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p>© 2026 w8eyzzz</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/nexus-ygk" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://x.com/w8eyzzz" target="_blank" rel="noopener">X</a>
+        </nav>
+        <p class="x-disclaimer"><b>!</b> Use only on systems and accounts you own or have permission to test.</p>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        function $(id) { return document.getElementById(id); }
+        function safe(name, fn) {
+          try { fn(); } catch (e) { if (window.console) console.error("[nexus] " + name + " failed:", e); }
+        }
+        function out(id, text, state) {
+          var el = $(id);
+          if (!el) return;
+          el.textContent = text;
+          if (state) el.setAttribute("data-state", state); else el.removeAttribute("data-state");
+        }
+        function pad(label, n) { label = String(label); while (label.length < n) label += " "; return label; }
+        function busy(form, on) {
+          if (!form) return;
+          var b = form.querySelector('button[type="submit"]');
+          if (b) b.disabled = !!on;
+        }
+        function fetchT(url, opts, ms) {
+          opts = opts || {};
+          var ctl = typeof AbortController === "function" ? new AbortController() : null;
+          var timer = null;
+          if (ctl) { opts.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, ms || 12000); }
+          return fetch(url, opts).finally(function () { if (timer) clearTimeout(timer); });
+        }
+        function netErr(e, service) {
+          if (e && e.name === "AbortError") return "Error: " + service + " took too long to answer. Try again.";
+          return "Error: couldn't reach " + service + ". It may be offline or blocked on this network." + (e && e.message ? "\n(" + e.message + ")" : "");
+        }
+        var enc = new TextEncoder();
+        function toHex(buf) {
+          var b = new Uint8Array(buf), s = "";
+          for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16);
+          return s;
+        }
+        function hasSubtle() { return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest); }
+        function digest(algo, bytes) { return window.crypto.subtle.digest(algo, bytes).then(toHex); }
+
+        /* ---------- tool filter ---------- */
+        function initFilter() {
+          var q = $("q");
+          var chips = Array.prototype.slice.call(document.querySelectorAll(".x-filter[data-filter]"));
+          var cards = Array.prototype.slice.call(document.querySelectorAll("#tools .x-card"));
+          var groups = Array.prototype.slice.call(document.querySelectorAll("#tools [data-group]"));
+          var empty = $("empty"), count = $("count");
+          var active = "all", total = cards.length;
+
+          cards.forEach(function (c) {
+            var parts = [];
+            ["h3", "p", ".x-type"].forEach(function (sel) {
+              var el = c.querySelector(sel);
+              if (el) parts.push(el.textContent);
+            });
+            c.querySelectorAll(".x-tags li").forEach(function (li) { parts.push(li.textContent, "#" + li.textContent); });
+            c._hay = parts.join(" ").toLowerCase().replace(/\s+/g, " ");
+            c._cats = (c.getAttribute("data-cats") || c.getAttribute("data-cat") || "").toLowerCase().split(/[\s,]+/).filter(Boolean);
+          });
+
+          function apply() {
+            var terms = (q ? q.value : "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+            var shown = 0;
+            cards.forEach(function (c) {
+              var inCat = active === "all" || c._cats.indexOf(active) !== -1;
+              var hit = terms.every(function (t) { return c._hay.indexOf(t) !== -1; });
+              c.hidden = !(inCat && hit);
+              if (!c.hidden) shown++;
+            });
+            groups.forEach(function (g) { g.hidden = !g.querySelector(".x-card:not([hidden])"); });
+            if (empty) empty.hidden = shown > 0;
+            if (count) count.textContent = shown === total ? total + " tools" : shown + " of " + total + " tools";
+          }
+
+          chips.forEach(function (chip) {
+            chip.addEventListener("click", function () {
+              active = chip.getAttribute("data-filter") || "all";
+              chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); c.classList.toggle("is-active", c === chip); });
+              apply();
+            });
+          });
+          if (q) {
+            q.addEventListener("input", apply);
+            q.addEventListener("search", apply);
+            q.addEventListener("keydown", function (e) { if (e.key === "Escape") { q.value = ""; apply(); } });
+          }
+          apply();
+        }
+
+        /* ---------- tabs ---------- */
+        function initTabs() {
+          var tabs = Array.prototype.slice.call(document.querySelectorAll('.x-tabs [role="tab"]'));
+          function select(tab, focus) {
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.setAttribute("aria-selected", on ? "true" : "false");
+              t.tabIndex = on ? 0 : -1;
+              var p = $(t.getAttribute("aria-controls"));
+              if (p) p.hidden = !on;
+            });
+            if (focus) tab.focus();
+          }
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { select(tab, false); });
+            tab.addEventListener("keydown", function (e) {
+              var n = null;
+              if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+              else if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+              else if (e.key === "Home") n = tabs[0];
+              else if (e.key === "End") n = tabs[tabs.length - 1];
+              if (n) { e.preventDefault(); select(n, true); }
+            });
+          });
+        }
+
+        /* ---------- copy ---------- */
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+          }
+          return fallbackCopy(text);
+        }
+        function fallbackCopy(text) {
+          return new Promise(function (res, rej) {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            ok ? res() : rej(new Error("copy blocked"));
+          });
+        }
+        function initCopy() {
+          document.querySelectorAll(".x-copy[data-copy]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var src = $(btn.getAttribute("data-copy"));
+              var text = src ? src.textContent : "";
+              copyText(text).then(function () { flash(btn, "Copied"); }, function () { flash(btn, "Copy failed"); });
+            });
+          });
+        }
+        function flash(btn, msg) {
+          clearTimeout(btn._t);
+          btn.textContent = msg;
+          btn._t = setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        }
+
+        /* ---------- DNS ---------- */
+        var RR = { 1: "A", 2: "NS", 5: "CNAME", 6: "SOA", 15: "MX", 16: "TXT", 28: "AAAA", 46: "RRSIG", 257: "CAA" };
+        var RCODE = { 0: "NOERROR", 1: "FORMERR", 2: "SERVFAIL", 3: "NXDOMAIN", 4: "NOTIMP", 5: "REFUSED" };
+        function cleanHost(s) {
+          s = s.trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
+          s = s.replace(/[\/?#].*$/, "").replace(/^.*@/, "").replace(/:\d+$/, "").replace(/\.$/, "");
+          return s.toLowerCase();
+        }
+        function initDns() {
+          var f = $("f-dns");
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = cleanHost($("dns-name").value), type = $("dns-type").value;
+            if (!name) { out("o-dns", "Error: enter a domain name, such as example.com.", "bad"); return; }
+            out("o-dns", "Resolving " + type + " records for " + name + "…", "run");
+            busy(f, true);
+            var url = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+            fetchT(url, { headers: { Accept: "application/dns-json" } })
+              .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+              .then(function (j) {
+                var status = RCODE[j.Status] || "RCODE " + j.Status;
+                var lines = ["; " + name + " " + type + "  status: " + status];
+                var ans = (j.Answer || []);
+                if (j.Status === 3) { lines.push("", "Domain does not exist (NXDOMAIN)."); out("o-dns", lines.join("\n"), "bad"); return; }
+                if (j.Status !== 0) { lines.push("", "The resolver returned " + status + "."); out("o-dns", lines.join("\n"), "bad"); return; }
+                if (!ans.length) { lines.push("", "No " + type + " records found."); out("o-dns", lines.join("\n"), "warn"); return; }
+                lines.push("");
+                ans.forEach(function (a) {
+                  lines.push(pad(a.name, 28) + " " + pad(a.TTL, 6) + " " + pad(RR[a.type] || a.type, 6) + " " + a.data);
+                });
+                out("o-dns", lines.join("\n"), "ok");
+              })
+              .catch(function (err) { out("o-dns", netErr(err, "cloudflare-dns.com"), "bad"); })
+              .finally(function () { busy(f, false); });
+          });
+        }
+
+        /* ---------- IP ---------- */
+        function initIp() {
+          var f = $("f-ip");
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var ip = $("ip-addr").value.trim();
+            if (ip && !/^[0-9a-fA-F:.]+$/.test(ip)) { out("o-ip", "Error: that doesn't look like an IPv4 or IPv6 address.", "bad"); return; }
+            out("o-ip", "Looking up " + (ip || "your IP") + "…", "run");
+            busy(f, true);
+            fetchT("https://ipwho.is/" + encodeURIComponent(ip))
+              .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+              .then(function (j) {
+                if (j.success === false) { out("o-ip", "Error: " + (j.message || "lookup failed."), "bad"); return; }
+                var c = j.connection || {}, tz = j.timezone || {};
+                var rows = [
+                  ["ip", j.ip + (j.type ? "  (" + j.type + ")" : "")],
+                  ["country", (j.country || "?") + (j.country_code ? " (" + j.country_code + ")" : "")],
+                  ["region", j.region || "?"],
+                  ["city", j.city || "?"],
+                  ["isp", c.isp || "?"],
+                  ["org", c.org || "?"],
+                  ["asn", c.asn ? "AS" + c.asn : "?"],
+                  ["timezone", (tz.id || "?") + (tz.utc ? "  UTC" + tz.utc : "")]
+                ];
+                out("o-ip", rows.map(function (r) { return pad(r[0], 10) + r[1]; }).join("\n"), "ok");
+              })
+              .catch(function (err) { out("o-ip", netErr(err, "ipwho.is"), "bad"); })
+              .finally(function () { busy(f, false); });
+          });
+        }
+
+        /* ---------- Link check ---------- */
+        var SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "rb.gy"];
+        var BRANDS = {
+          paypal: ["paypal.com", "paypal.me", "paypalobjects.com"],
+          google: ["google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "goo.gl"],
+          microsoft: ["microsoft.com", "microsoftonline.com", "live.com", "office.com", "outlook.com", "azure.com"],
+          apple: ["apple.com", "icloud.com"],
+          amazon: ["amazon.com", "amazonaws.com", "media-amazon.com"],
+          steamcommunity: ["steamcommunity.com", "steampowered.com"],
+          discord: ["discord.com", "discord.gg", "discordapp.com", "discord.media"],
+          github: ["github.com", "github.io", "githubusercontent.com", "githubassets.com"]
+        };
+        var CONFUSABLE = { "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "х": "x", "у": "y", "і": "i", "ӏ": "l", "ԁ": "d", "ɡ": "g", "ո": "n", "ս": "u", "ѕ": "s", "ј": "j", "ⅼ": "l" };
+        function onDomain(host, d) { return host === d || host.slice(-(d.length + 1)) === "." + d; }
+        function officialBrand(host) {
+          for (var b in BRANDS) {
+            if (BRANDS[b].some(function (d) { return onDomain(host, d); })) return b;
+          }
+          var m = host.match(/(?:^|\.)(google|amazon)\.(?:com|co|com?\.[a-z]{2}|[a-z]{2})$/);
+          return m ? m[1] : null;
+        }
+        function normLook(s) {
+          s = s.toLowerCase().replace(/./g, function (ch) { return CONFUSABLE[ch] || ch; });
+          return s.replace(/0/g, "o").replace(/1/g, "l").replace(/rn/g, "m");
+        }
+        function lev(a, b) {
+          if (a === b) return 0;
+          var prev = [], cur, i, j;
+          for (j = 0; j <= b.length; j++) prev[j] = j;
+          for (i = 1; i <= a.length; i++) {
+            cur = [i];
+            for (j = 1; j <= b.length; j++) {
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            }
+            prev = cur;
+          }
+          return prev[b.length];
+        }
+        function lookThreshold(brand) { return brand.length >= 7 ? 2 : brand.length === 6 ? 1 : 0; }
+        function analyzeLink(raw) {
+          var s = raw.trim();
+          if (!s) return { error: "Error: paste a link to check." };
+          var explicitScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(s);
+          if (!explicitScheme) s = "http://" + s;
+          var reasons = [], level = 0;
+          function flag(l, msg) { reasons.push((l === 2 ? "[!] " : l === 1 ? "[~] " : "[+] ") + msg); if (l > level) level = l; }
+
+          var am = s.match(/^[a-z][a-z0-9+.-]*:\/\/([^\/?#\\]*)/i);
+          var authority = am ? am[1] : "";
+          var u;
+          try { u = new URL(s); } catch (e) { return { error: "Error: that isn't a valid URL." }; }
+          var host = u.hostname.toLowerCase().replace(/\.$/, "");
+          if (!host) return { error: "Error: no host found in that link." };
+          var uniHost = authority.replace(/^.*@/, "").replace(/:\d+$/, "").toLowerCase();
+
+          if (authority.indexOf("@") !== -1) {
+            flag(2, "'@' in the address: the part before it is ignored, so this really goes to " + host + ".");
+          }
+          var isIPv4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(host), isIPv6 = host.charAt(0) === "[";
+          if (isIPv4 || isIPv6) flag(1, "Host is a raw IP address (" + host + ") instead of a domain name.");
+          if (host.indexOf("xn--") !== -1) flag(1, "Punycode host (" + host + "): it displays as non-Latin or look-alike characters.");
+          if (SHORTENERS.some(function (d) { return onDomain(host, d); })) flag(1, "URL shortener: the real destination is hidden until you open it.");
+          if (u.protocol === "http:" && explicitScheme) flag(1, "Uses plain http, not https.");
+
+          var official = (isIPv4 || isIPv6) ? null : officialBrand(host);
+          if (official) {
+            flag(0, "Real " + official + " domain.");
+          } else if (!isIPv4 && !isIPv6) {
+            var labels = host.split(".");
+            if (labels.length > 1) labels = labels.slice(0, -1);
+            var uniLabels = uniHost.split(".");
+            if (uniLabels.length > 1) uniLabels = uniLabels.slice(0, -1);
+            var tokens = [];
+            labels.concat(uniLabels).forEach(function (l) {
+              if (l.indexOf("xn--") === 0) return;
+              tokens.push(l);
+              l.split(/[-_]/).forEach(function (p) { tokens.push(p); });
+            });
+            Object.keys(BRANDS).forEach(function (brand) {
+              var th = lookThreshold(brand), best = null;
+              function take(rank, lvl, msg) { if (!best || rank < best.rank) best = { rank: rank, lvl: lvl, msg: msg }; }
+              tokens.forEach(function (tok) {
+                if (tok.length < 3) return;
+                var n = normLook(tok);
+                var d = lev(n, brand);
+                if (d === 0 && tok === brand) take(0, 2, "Uses the name '" + brand + "' on a domain " + brand + " doesn't own.");
+                else if (d === 0) take(1, 2, "'" + tok + "' imitates " + brand + " with look-alike characters.");
+                else if (d <= th) take(2, 2, "'" + tok + "' looks like " + brand + " (" + d + " character" + (d > 1 ? "s" : "") + " off).");
+                else if (n.indexOf(brand) !== -1) take(3, 1, "'" + tok + "' contains the brand name " + brand + ".");
+              });
+              if (best) flag(best.lvl, best.msg);
+            });
+          }
+          var verdict = level === 2 ? "Suspicious" : level === 1 ? "Caution" : "Safe-looking";
+          if (!reasons.length) reasons.push("[+] No red flags found.");
+          return { verdict: verdict, level: level, host: host, reasons: reasons };
+        }
+        function initLink() {
+          $("f-link").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var r = analyzeLink($("link-url").value);
+            if (r.error) { out("o-link", r.error, "bad"); return; }
+            var text = "verdict  " + r.verdict + "\nhost     " + r.host + "\n\n" + r.reasons.join("\n") +
+              (r.level === 0 ? "\n\nLooks fine, but a clean check can't prove a link is safe." : "");
+            out("o-link", text, r.level === 2 ? "bad" : r.level === 1 ? "warn" : "ok");
+          });
+        }
+
+        /* ---------- Password ---------- */
+        var COMMON = ["password", "passw0rd", "123456", "12345678", "123456789", "1234567890", "qwerty", "qwertyuiop", "abc123", "letmein", "admin", "welcome", "iloveyou", "monkey", "dragon", "football", "baseball", "sunshine", "princess", "master", "shadow", "superman", "trustno1", "111111", "000000", "login", "starwars", "whatever", "freedom", "hello", "charlie", "secret", "michael", "jordan", "computer", "pokemon", "minecraft", "fortnite"];
+        var LEVELS = ["Very weak", "Weak", "Fair", "Strong", "Very strong"];
+        function pwStrength(pw) {
+          var pool = 0;
+          if (/[a-z]/.test(pw)) pool += 26;
+          if (/[A-Z]/.test(pw)) pool += 26;
+          if (/[0-9]/.test(pw)) pool += 10;
+          if (/[ -\/:-@\[-`{-~]/.test(pw)) pool += 33;
+          if (/[^\x00-\x7f]/.test(pw)) pool += 100;
+          var len = Array.from(pw).length;
+          var bits = len ? len * Math.log2(Math.max(pool, 1)) : 0;
+          var warn = [], lower = pw.toLowerCase();
+          var stem = lower.replace(/[0-9!@#$%^&*.?]+$/, "");
+          if (COMMON.indexOf(lower) !== -1 || (stem && COMMON.indexOf(stem) !== -1)) { bits = Math.min(bits, 10); warn.push("A very common password, or one with a suffix."); }
+          if (/(.)\1{2,}/.test(pw)) { bits *= 0.8; warn.push("Repeated characters."); }
+          if (/(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwer|wert|asdf|sdfg|zxcv)/i.test(pw)) { bits *= 0.8; warn.push("Keyboard or number sequence."); }
+          if (/^\d+$/.test(pw)) warn.push("Digits only.");
+          if (len && len < 12) warn.push("Shorter than 12 characters.");
+          var score = bits < 28 ? 0 : bits < 36 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
+          return { len: len, pool: pool, bits: bits, score: score, warn: warn, seconds: Math.pow(2, bits) / 1e10 };
+        }
+        function duration(s) {
+          if (s < 1) return "instantly";
+          var Y = 31557600;
+          if (s > 13.8e9 * Y) return "longer than the age of the universe";
+          var units = [["year", Y], ["day", 86400], ["hour", 3600], ["minute", 60], ["second", 1]];
+          for (var i = 0; i < units.length; i++) {
+            if (s >= units[i][1]) {
+              var v = s / units[i][1];
+              if (v >= 1e6) return v.toExponential(1).replace("e+", " × 10^") + " " + units[i][0] + "s";
+              v = Math.round(v);
+              return v.toLocaleString("en-US") + " " + units[i][0] + (v === 1 ? "" : "s");
+            }
+          }
+          return "instantly";
+        }
+        function initPw() {
+          var input = $("pw-in"), bar = $("pw-bar"), f = $("f-pw"), show = $("pw-show");
+          var breachLine = "";
+          var colors = ["var(--x-crimson)", "var(--x-crimson)", "var(--x-warn)", "var(--x-ok)", "var(--x-ok)"];
+          function render(state) {
+            var pw = input.value;
+            if (!pw) { bar.style.width = "0"; out("o-pw", "Type a password to rate it."); return; }
+            var r = pwStrength(pw);
+            bar.style.width = ((r.score + 1) * 20) + "%";
+            bar.style.background = colors[r.score];
+            var lines = [
+              pad("strength", 11) + LEVELS[r.score] + " (" + r.score + "/4)",
+              pad("length", 11) + r.len + " chars, pool of " + r.pool,
+              pad("entropy", 11) + "~" + r.bits.toFixed(1) + " bits",
+              pad("crack time", 11) + duration(r.seconds) + " at 10B guesses/s"
+            ];
+            r.warn.forEach(function (w) { lines.push("[~] " + w); });
+            lines.push("", breachLine || "breach     press Check breaches to search known leaks");
+            out("o-pw", lines.join("\n"), state || (r.score >= 3 ? "ok" : r.score === 2 ? "warn" : "bad"));
+          }
+          input.addEventListener("input", function () { breachLine = ""; render(); });
+          show.addEventListener("click", function () {
+            var on = input.type === "password";
+            input.type = on ? "text" : "password";
+            show.setAttribute("aria-pressed", on ? "true" : "false");
+            show.textContent = on ? "Hide" : "Show";
+          });
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var pw = input.value;
+            if (!pw) { out("o-pw", "Error: type a password first.", "bad"); return; }
+            if (!hasSubtle()) { breachLine = "breach     Error: this browser blocks crypto.subtle here, so the check can't run."; render("bad"); return; }
+            breachLine = "breach     checking…";
+            render("run");
+            busy(f, true);
+            digest("SHA-1", enc.encode(pw))
+              .then(function (h) {
+                h = h.toUpperCase();
+                var prefix = h.slice(0, 5), suffix = h.slice(5);
+                return fetchT("https://api.pwnedpasswords.com/range/" + prefix)
+                  .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+                  .then(function (body) {
+                    var count = 0;
+                    body.split(/\r?\n/).some(function (line) {
+                      var p = line.split(":");
+                      if (p[0].trim().toUpperCase() === suffix) { count = parseInt(p[1], 10) || 0; return true; }
+                      return false;
+                    });
+                    if (input.value !== pw) return;
+                    if (count > 0) { breachLine = "breach     FOUND in " + count.toLocaleString("en-US") + " breached passwords. Don't use it."; render("bad"); }
+                    else { breachLine = "breach     not found in known breaches (prefix " + prefix + ")"; render(); }
+                  });
+              })
+              .catch(function (err) { breachLine = "breach     " + netErr(err, "api.pwnedpasswords.com"); render("bad"); })
+              .finally(function () { busy(f, false); });
+          });
+        }
+
+        /* ---------- MD5 (RFC 1321) ---------- */
+        var MD5_S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+        var MD5_K = [];
+        for (var ki = 0; ki < 64; ki++) MD5_K[ki] = Math.floor(Math.abs(Math.sin(ki + 1)) * 4294967296) | 0;
+        function md5(bytes) {
+          var len = bytes.length, nWords = (((len + 8) >>> 6) + 1) * 16, w = new Int32Array(nWords), i;
+          for (i = 0; i < len; i++) w[i >> 2] |= bytes[i] << ((i % 4) * 8);
+          w[len >> 2] |= 0x80 << ((len % 4) * 8);
+          w[nWords - 2] = (len * 8) >>> 0;
+          w[nWords - 1] = Math.floor(len / 0x20000000);
+          var a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+          for (var blk = 0; blk < nWords; blk += 16) {
+            var A = a0, B = b0, C = c0, D = d0;
+            for (i = 0; i < 64; i++) {
+              var F, g, r = i >> 4;
+              if (r === 0) { F = (B & C) | (~B & D); g = i; }
+              else if (r === 1) { F = (D & B) | (~D & C); g = (5 * i + 1) & 15; }
+              else if (r === 2) { F = B ^ C ^ D; g = (3 * i + 5) & 15; }
+              else { F = C ^ (B | ~D); g = (7 * i) & 15; }
+              var s = MD5_S[(r << 2) | (i & 3)];
+              F = (F + A + MD5_K[i] + w[blk + g]) | 0;
+              A = D; D = C; C = B;
+              B = (B + ((F << s) | (F >>> (32 - s)))) | 0;
+            }
+            a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+          }
+          return [a0, b0, c0, d0].map(function (x) {
+            var h = "";
+            for (var j = 0; j < 4; j++) { var b = (x >>> (j * 8)) & 255; h += (b < 16 ? "0" : "") + b.toString(16); }
+            return h;
+          }).join("");
+        }
+
+        /* ---------- Hash ---------- */
+        function initHash() {
+          var btn = $("hash-go");
+          btn.addEventListener("click", function () {
+            var text = $("hash-in").value;
+            var bytes = enc.encode(text);
+            var lines = [pad("MD5", 8) + md5(bytes)];
+            if (!hasSubtle()) {
+              lines.push("", "Error: crypto.subtle isn't available here, so SHA hashes can't be computed.");
+              out("o-hash", lines.join("\n"), "warn");
+              return;
+            }
+            out("o-hash", "Hashing " + bytes.length + " bytes…", "run");
+            btn.disabled = true;
+            Promise.all([digest("SHA-1", bytes), digest("SHA-256", bytes), digest("SHA-512", bytes)])
+              .then(function (h) {
+                lines.push(pad("SHA-1", 8) + h[0], pad("SHA-256", 8) + h[1], pad("SHA-512", 8) + h[2]);
+                lines.push("", bytes.length + " bytes (UTF-8)");
+                out("o-hash", lines.join("\n"), "ok");
+              })
+              .catch(function (err) { out("o-hash", "Error: " + (err && err.message ? err.message : "hashing failed."), "bad"); })
+              .finally(function () { btn.disabled = false; });
+          });
+        }
+
+        /* ---------- Encoder ---------- */
+        var dec = new TextDecoder("utf-8", { fatal: true });
+        function b64enc(s) {
+          var b = enc.encode(s), bin = "";
+          for (var i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+          return btoa(bin);
+        }
+        function b64dec(s) {
+          s = s.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+          if (/[^A-Za-z0-9+\/=]/.test(s)) throw new Error("not valid Base64.");
+          while (s.length % 4) s += "=";
+          var bin = atob(s), b = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+          try { return dec.decode(b); } catch (e) { throw new Error("decoded bytes aren't valid UTF-8 text (hex: " + toHex(b).slice(0, 64) + (b.length > 32 ? "…" : "") + ")."); }
+        }
+        function hexenc(s) { return toHex(enc.encode(s)); }
+        function hexdec(s) {
+          s = s.replace(/0x/gi, "").replace(/[\s:,-]+/g, "");
+          if (/[^0-9a-f]/i.test(s)) throw new Error("not valid hex.");
+          if (s.length % 2) throw new Error("hex needs an even number of digits.");
+          var b = new Uint8Array(s.length / 2);
+          for (var i = 0; i < b.length; i++) b[i] = parseInt(s.substr(i * 2, 2), 16);
+          try { return dec.decode(b); } catch (e) { throw new Error("bytes aren't valid UTF-8 text."); }
+        }
+        function rot13(s) {
+          return s.replace(/[a-z]/gi, function (c) {
+            var base = c <= "Z" ? 65 : 97;
+            return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
+          });
+        }
+        var CODECS = {
+          b64: [b64enc, b64dec],
+          hex: [hexenc, hexdec],
+          url: [encodeURIComponent, function (s) { try { return decodeURIComponent(s.replace(/\+/g, " ")); } catch (e) { throw new Error("malformed % escape."); } }],
+          rot13: [rot13, rot13]
+        };
+        function initEnc() {
+          function run(which) {
+            var mode = $("enc-mode").value, input = $("enc-in").value;
+            var name = $("enc-mode").selectedOptions ? $("enc-mode").selectedOptions[0].textContent : mode;
+            if (!input) { out("o-enc", "Error: enter some text first.", "bad"); return; }
+            try { out("o-enc", CODECS[mode][which](input), "ok"); }
+            catch (e) { out("o-enc", "Error: " + name + " " + (which ? "decode" : "encode") + " failed: " + (e && e.message ? e.message : e), "bad"); }
+          }
+          $("enc-go").addEventListener("click", function () { run(0); });
+          $("dec-go").addEventListener("click", function () { run(1); });
+          $("enc-swap").addEventListener("click", function () {
+            var o = $("o-enc");
+            if (o.getAttribute("data-state") === "ok") { $("enc-in").value = o.textContent; $("enc-in").focus(); }
+          });
+        }
+
+        /* ---------- CVE ---------- */
+        function initCve() {
+          var f = $("f-cve");
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = $("cve-pkg").value.trim(), ver = $("cve-ver").value.trim(), eco = $("cve-eco").value;
+            if (!name) { out("o-cve", "Error: enter a package name.", "bad"); return; }
+            if (!ver) { out("o-cve", "Error: enter a version, such as 1.2.3.", "bad"); return; }
+            out("o-cve", "Querying OSV.dev for " + name + " " + ver + " (" + eco + ")…", "run");
+            busy(f, true);
+            fetchT("https://api.osv.dev/v1/query", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ version: ver, package: { name: name, ecosystem: eco } })
+            }, 20000)
+              .then(function (r) {
+                if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + (t ? ": " + t.slice(0, 200) : "")); });
+                return r.json();
+              })
+              .then(function (j) {
+                var v = j.vulns || [];
+                var head = name + "@" + ver + " (" + eco + ")";
+                if (!v.length) { out("o-cve", head + "\n\nNo known vulnerabilities.", "ok"); return; }
+                var lines = [head + ": " + v.length + " known vulnerabilit" + (v.length === 1 ? "y" : "ies"), ""];
+                v.forEach(function (x) {
+                  var fixed = [];
+                  (x.affected || []).forEach(function (a) {
+                    (a.ranges || []).forEach(function (rg) {
+                      (rg.events || []).forEach(function (ev) { if (ev.fixed && fixed.indexOf(ev.fixed) === -1) fixed.push(ev.fixed); });
+                    });
+                  });
+                  var summary = x.summary || (x.details ? x.details.split("\n")[0].slice(0, 160) : "(no summary)");
+                  lines.push(x.id + ((x.aliases && x.aliases.length) ? "  [" + x.aliases.join(", ") + "]" : ""));
+                  lines.push("  " + summary);
+                  if (fixed.length) lines.push("  fixed in: " + fixed.slice(0, 6).join(", "));
+                  lines.push("");
+                });
+                if (j.next_page_token) lines.push("More results exist on osv.dev.");
+                out("o-cve", lines.join("\n").replace(/\n+$/, ""), "bad");
+              })
+              .catch(function (err) {
+                if (err && /^HTTP/.test(err.message)) out("o-cve", "Error: OSV.dev rejected the query (" + err.message + ").", "bad");
+                else out("o-cve", netErr(err, "api.osv.dev"), "bad");
+              })
+              .finally(function () { busy(f, false); });
+          });
+        }
+
+        function init() {
+          safe("filter", initFilter);
+          safe("tabs", initTabs);
+          safe("copy", initCopy);
+          safe("dns", initDns);
+          safe("ip", initIp);
+          safe("link", initLink);
+          safe("password", initPw);
+          safe("hash", initHash);
+          safe("encoder", initEnc);
+          safe("cve", initCve);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
+      })();
+    </script>
+  </body>
+</html>
